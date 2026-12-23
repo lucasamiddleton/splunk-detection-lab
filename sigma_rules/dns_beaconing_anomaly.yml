@@ -1,0 +1,20 @@
+﻿title: High-Frequency Outbound DNS Beaconing Anomaly
+id: 9c4b7e2a-6d1f-4a8c-b3e5-1f7d9a2c4e6b
+status: experimental
+description: Detects an internal host generating an unusually high volume of DNS queries to a small number of domains within a 5-minute window, indicative of C2 beaconing or DNS tunneling.
+author: Lucas A. Middleton
+date: 2026/12/22
+tags:
+  - attack.command_and_control
+  - attack.t1071.004
+logsource:
+  category: dns
+detection:
+  selection:
+    event_type: dns
+  timeframe: 5m
+  condition: selection | count() by src_ip >= 60
+falsepositives:
+  - Misconfigured health-check agents or chatty monitoring tools
+  - CDN or cloud telemetry clients during connectivity drops
+level: medium

@@ -1,0 +1,103 @@
+﻿<dashboard version="1.1" theme="dark">
+  <label>SOC Detection &amp; Triage Overview</label>
+  <description>Detection engineering lab overview covering brute-force authentication, LOLBin execution, and outbound DNS beaconing (index=sec_lab).</description>
+  <row>
+    <panel>
+      <title>Total Lab Telemetry Events</title>
+      <single>
+        <search>
+          <query>index=sec_lab | stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x53a051","0x0877a6","0xf8be34","0xf1813f","0xdc4e41"]</option>
+        <option name="useColors">0</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Failed Auth Attempts (T1110.001)</title>
+      <single>
+        <search>
+          <query>index=sec_lab event_type=auth action=failure | stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x53a051","0xf1813f","0xdc4e41"]</option>
+        <option name="rangeValues">[0,5]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Suspicious LOLBin Executions (T1218)</title>
+      <single>
+        <search>
+          <query>index=sec_lab event_type=process_creation | where match(lower(command_line), "(certutil|mshta|rundll32)") | stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x53a051","0xf1813f","0xdc4e41"]</option>
+        <option name="rangeValues">[0,1]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>DNS Beaconing Volume (T1071.004)</title>
+      <single>
+        <search>
+          <query>index=sec_lab event_type=dns | stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="drilldown">none</option>
+        <option name="rangeColors">["0x53a051","0xf8be34","0xdc4e41"]</option>
+        <option name="rangeValues">[0,50]</option>
+        <option name="useColors">1</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Telemetry Breakdown by Event Category</title>
+      <chart>
+        <search>
+          <query>index=sec_lab | stats count by event_type | sort - count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.drilldown">none</option>
+        <option name="charting.legend.placement">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>High-Risk Source IPs Flagged</title>
+      <table>
+        <search>
+          <query>index=sec_lab (action=failure OR event_type=dns) | stats count AS event_count values(event_type) AS activity_types values(user) AS targeted_users by src_ip | sort - event_count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Suspicious Process Executions (LOLBins)</title>
+      <table>
+        <search>
+          <query>index=sec_lab event_type=process_creation | where match(lower(command_line), "(certutil|mshta|rundll32)") | table _time host user parent_image image command_line | sort - _time</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>

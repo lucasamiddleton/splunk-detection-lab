@@ -1,0 +1,2 @@
+"src_ip","query_count","unique_domains","queried_domains","record_types"
+"10.10.20.44",75,2,"api.updates-cdn-check.net c2-sync.updates-cdn-check.net",TXT

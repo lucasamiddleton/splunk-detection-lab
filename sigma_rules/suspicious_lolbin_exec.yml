@@ -1,0 +1,29 @@
+﻿title: Suspicious Living-off-the-Land Binary Execution
+id: 3e8c1a9b-4f2d-4c7e-8b1a-9d6f3e2c5a8b
+status: experimental
+description: Detects execution of common Windows LOLBins (certutil, mshta, rundll32) used to download payloads or execute malicious code.
+author: Lucas A. Middleton
+date: 2026/12/22
+tags:
+  - attack.defense_evasion
+  - attack.execution
+  - attack.t1218
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    event_type: process_creation
+    image|endswith:
+      - '\certutil.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - 'certutil.exe'
+      - 'mshta.exe'
+      - 'rundll32.exe'
+  condition: selection
+falsepositives:
+  - Legitimate administrative certificate management using certutil
+  - Authorized internal HTA applications or software installers
+level: high

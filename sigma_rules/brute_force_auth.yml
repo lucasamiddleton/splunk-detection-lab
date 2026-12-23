@@ -1,0 +1,22 @@
+﻿title: SSH Brute Force Authentication Spike
+id: 7a9f2d4e-1b3c-4e8a-9f0d-2c5b8a1e4d7f
+status: experimental
+description: Detects multiple failed authentication attempts from a single source IP within a short window, indicating a potential brute-force or password-spraying attack.
+author: Lucas A. Middleton
+date: 2026/12/22
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  category: authentication
+  service: ssh
+detection:
+  selection:
+    event_type: auth
+    action: failure
+  timeframe: 5m
+  condition: selection | count() by src_ip >= 8
+falsepositives:
+  - Misconfigured automated deployment scripts or service accounts
+  - Authorized vulnerability scanners
+level: high

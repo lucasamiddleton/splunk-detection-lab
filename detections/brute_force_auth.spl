@@ -1,0 +1,18 @@
+﻿comment("
+Rule: SSH Brute-Force Authentication Spike & Follow-On Compromise
+MITRE ATT&CK: Credential Access - T1110.001 (Password Guessing)
+Author: Lucas A. Middleton
+Data Source: index=sec_lab (event_type=auth)
+False Positives: Automated deployment scripts, authorized vulnerability scans
+")
+
+index=sec_lab event_type=auth
+| bin _time span=5m
+| stats count(eval(action="failure")) AS failed_attempts
+        count(eval(action="success")) AS successful_logins
+        values(user) AS targeted_users
+        values(dest_host) AS target_hosts
+        by _time, src_ip
+| where failed_attempts >= 8
+| eval compromise_indicator=if(successful_logins > 0, "CRITICAL - Auth Succeeded After Brute Force", "HIGH - Blocked Brute Force")
+| sort - failed_attempts

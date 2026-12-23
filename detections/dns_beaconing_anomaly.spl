@@ -1,0 +1,16 @@
+﻿comment("
+Rule: High-Frequency Outbound DNS Beaconing Anomaly
+MITRE ATT&CK: Command and Control - T1071.004 (Application Layer Protocol: DNS)
+Author: Lucas A. Middleton
+Data Source: index=sec_lab (event_type=dns)
+False Positives: Misconfigured monitoring agents or health-check daemons
+")
+
+index=sec_lab event_type=dns
+| stats count AS query_count
+        dc(query) AS unique_domains
+        values(query) AS queried_domains
+        values(query_type) AS record_types
+        by src_ip
+| where query_count >= 60 AND unique_domains <= 5
+| sort - query_count

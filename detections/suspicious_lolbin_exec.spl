@@ -1,0 +1,12 @@
+﻿comment("
+Rule: Suspicious Living-off-the-Land Binary (LOLBin) Execution
+MITRE ATT&CK: Defense Evasion / Execution - T1218 (System Binary Proxy Execution), T1105 (Ingress Tool Transfer)
+Author: Lucas A. Middleton
+Data Source: index=sec_lab (event_type=process_creation)
+False Positives: Legitimate admin certificate tasks, approved legacy HTA tools
+")
+
+index=sec_lab event_type=process_creation
+| where match(lower(command_line), "(certutil|mshta|rundll32)")
+| table _time host user parent_image image command_line
+| sort - _time

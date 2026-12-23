@@ -1,0 +1,17 @@
+﻿# Raw log dumps and exports
+*.evtx
+*.log
+*.bak
+*.splunk_export
+
+# Python / environment
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini

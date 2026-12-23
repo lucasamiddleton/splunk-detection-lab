@@ -1,0 +1,2 @@
+"_time","src_ip","failed_attempts","successful_logins","targeted_users","target_hosts","compromise_indicator"
+"2026-12-22T16:35:00.000-0600","185.220.101.45",9,1,"admin deploy_svc","web-prod-01","CRITICAL - Auth Succeeded After Brute Force"
